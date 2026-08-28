@@ -1,0 +1,3 @@
+# Coletor (Marco 1). Versoes serao fixadas em um lock quando o repo definitivo
+# for criado; aqui usamos faixas conservadoras.
+netmiko>=4.3,<5.0
