@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ device.hostname }} — {{ app_name }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">{{ device.hostname }} <small class="text-muted">{{ device.ip }}</small></h1>
+  <div>
+    {% if device.backups|length >= 2 %}
+    <a href="/devices/{{ device.id }}/diff" class="btn btn-outline-secondary">Comparar últimas</a>
+    {% endif %}
+    {% if current_user.is_admin %}
+    <form method="post" action="/devices/{{ device.id }}/collect" class="d-inline">
+      <button class="btn btn-primary">Coletar agora</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+
+<div class="row mb-3">
+  <div class="col-md-4"><div class="card shadow-sm"><div class="card-body">
+    <div><strong>Modelo:</strong> {{ device.model or "—" }}</div>
+    <div><strong>Driver:</strong> {{ device.device_type }}</div>
+    <div><strong>Credencial:</strong> {{ device.credential.name }}</div>
+    <div><strong>Worker:</strong> {{ device.worker.name }}</div>
+    <div><strong>Status:</strong> {{ device.last_status or "—" }}</div>
+  </div></div></div>
+</div>
+
+<h2 class="h5">Histórico de backups</h2>
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light"><tr><th>Data</th><th>Tamanho</th><th>SHA-256</th><th></th></tr></thead>
+      <tbody>
+        {% for b in device.backups %}
+        <tr>
+          <td>{{ b.collected_at.strftime("%Y-%m-%d %H:%M:%S") }}</td>
+          <td>{{ b.size }} bytes</td>
+          <td><code>{{ b.sha256[:12] }}…</code></td>
+          <td class="text-end">
+            <a href="/backups/{{ b.id }}" class="btn btn-sm btn-outline-secondary">Ver</a>
+            <a href="/backups/{{ b.id }}/raw" class="btn btn-sm btn-outline-secondary">Raw</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="text-center text-muted py-4">Nenhum backup ainda.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

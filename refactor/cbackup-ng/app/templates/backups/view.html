@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Backup #{{ backup.id }} — {{ app_name }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">Backup de {{ backup.device.hostname }}
+    <small class="text-muted">{{ backup.collected_at.strftime("%Y-%m-%d %H:%M:%S") }}</small></h1>
+  <a href="/devices/{{ backup.device_id }}" class="btn btn-outline-secondary">Voltar</a>
+</div>
+<pre class="config">{{ backup.content }}</pre>
+{% endblock %}

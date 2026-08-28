@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Equipamentos — {{ app_name }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Equipamentos</h1>
+  {% if current_user.is_admin %}
+  <a href="/devices/new" class="btn btn-primary">Novo equipamento</a>
+  {% endif %}
+</div>
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Hostname</th><th>IP</th><th>Modelo</th><th>Último status</th>
+          <th>Última coleta</th><th>Ativo</th><th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for d in devices %}
+        <tr>
+          <td><a href="/devices/{{ d.id }}">{{ d.hostname }}</a></td>
+          <td>{{ d.ip }}</td>
+          <td>{{ d.model or "—" }}</td>
+          <td>
+            {% if d.last_status == "ok" %}<span class="badge bg-success">ok</span>
+            {% elif d.last_status == "erro" %}<span class="badge bg-danger">erro</span>
+            {% else %}<span class="badge bg-secondary">—</span>{% endif %}
+          </td>
+          <td>{{ d.last_collected_at.strftime("%Y-%m-%d %H:%M") if d.last_collected_at else "—" }}</td>
+          <td>{% if d.enabled %}<span class="badge bg-success">sim</span>{% else %}<span class="badge bg-secondary">não</span>{% endif %}</td>
+          <td class="text-end">
+            {% if current_user.is_admin %}
+            <form method="post" action="/devices/{{ d.id }}/collect" class="d-inline">
+              <button class="btn btn-sm btn-outline-primary">Coletar</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="text-center text-muted py-4">Nenhum equipamento cadastrado.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

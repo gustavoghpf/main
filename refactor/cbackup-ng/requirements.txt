@@ -1,3 +1,15 @@
-# Coletor (Marco 1). Versoes serao fixadas em um lock quando o repo definitivo
-# for criado; aqui usamos faixas conservadoras.
+# cBackup NG — dependências de runtime.
+# Faixas conservadoras; fixe um lock (pip-tools/uv) ao promover o repo definitivo.
+fastapi>=0.115,<0.116
+uvicorn[standard]>=0.30,<0.35
+sqlalchemy>=2.0,<2.1
+pydantic-settings>=2.2,<3.0
+jinja2>=3.1,<4.0
+python-multipart>=0.0.9
+itsdangerous>=2.1
+argon2-cffi>=23.1
+cryptography>=42.0
+apscheduler>=3.10,<4.0
 netmiko>=4.3,<5.0
+# Driver PostgreSQL (produção). Para SQLite não é necessário.
+psycopg[binary]>=3.1

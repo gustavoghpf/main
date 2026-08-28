@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Novo equipamento — {{ app_name }}{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Novo equipamento</h1>
+<div class="card shadow-sm"><div class="card-body">
+<form method="post" action="/devices/new">
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label">Hostname</label>
+      <input name="hostname" class="form-control" required>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">IP</label>
+      <input name="ip" class="form-control" required>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Modelo</label>
+      <input name="model" class="form-control" placeholder="ex.: S5720">
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Driver (device_type)</label>
+      <input name="device_type" class="form-control" value="huawei">
+    </div>
+    <div class="col-md-4 d-flex align-items-end">
+      <div class="form-check">
+        <input type="checkbox" name="enabled" value="true" class="form-check-input" id="en" checked>
+        <label class="form-check-label" for="en">Ativo</label>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Credencial</label>
+      <select name="credential_id" class="form-select" required>
+        {% for c in credentials %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Worker</label>
+      <select name="worker_id" class="form-select" required>
+        {% for w in workers %}<option value="{{ w.id }}">{{ w.name }}</option>{% endfor %}
+      </select>
+    </div>
+  </div>
+  <div class="mt-3">
+    <button class="btn btn-primary">Salvar</button>
+    <a href="/devices" class="btn btn-outline-secondary">Cancelar</a>
+  </div>
+</form>
+</div></div>
+{% endblock %}
