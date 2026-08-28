@@ -1,16 +1,6 @@
-name: CI cBackup NG
+name: CI
 
-on:
-  push:
-    paths:
-      - "refactor/cbackup-ng/**"
-  pull_request:
-    paths:
-      - "refactor/cbackup-ng/**"
-
-defaults:
-  run:
-    working-directory: refactor/cbackup-ng
+on: [push, pull_request]
 
 jobs:
   build:
@@ -30,10 +20,8 @@ jobs:
       - name: Type check (mypy)
         run: mypy app || true   # informativo enquanto os tipos amadurecem
       - name: Testes
-        env:
-          CBACKUP_SECRET_KEY: ci-secret-key-com-mais-de-32-bytes-aqui-ok
-          CBACKUP_FERNET_KEY: ${{ env.CI_FERNET_KEY }}
         run: |
+          export CBACKUP_SECRET_KEY=$(python -c "import secrets;print(secrets.token_urlsafe(48))")
           export CBACKUP_FERNET_KEY=$(python -c "from cryptography.fernet import Fernet;print(Fernet.generate_key().decode())")
           pytest -q
       - name: Auditoria de dependências

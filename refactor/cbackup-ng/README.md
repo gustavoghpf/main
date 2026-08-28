@@ -38,7 +38,6 @@ tests/          # testes de fumaça (auth, cifragem, dedupe, diff)
 ## Início rápido (local, SQLite)
 
 ```bash
-cd refactor/cbackup-ng
 python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 
